@@ -1,0 +1,30 @@
+{
+  "name": "makebox-variations-personalization",
+  "displayName": "Variations & Personalization for Etsy",
+  "version": "0.1.0",
+  "description": "Set up Etsy variations and personalization: sizes, colours and styles with a price and stock for each combination, plus text, dropdown and photo upload fields for buyers. See the full grid before anything goes to your listing.",
+  "author": {
+    "name": "MakeBox AI",
+    "email": "sales@makebox.ai",
+    "url": "https://makebox.ai"
+  },
+  "homepage": "https://makebox.ai/etsy-mcp",
+  "repository": "https://github.com/russol07/makebox-variations-personalization-plugin",
+  "license": "LicenseRef-MakeBox-Proprietary",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://makebox.ai/privacy",
+  "termsOfServiceUrl": "https://makebox.ai/terms",
+  "supportUrl": "https://makebox.ai/contact",
+  "keywords": [
+    "etsy variations",
+    "etsy listing variations",
+    "etsy personalization",
+    "add variations etsy",
+    "etsy variation prices",
+    "etsy custom options",
+    "etsy size chart",
+    "etsy variation photos",
+    "etsy inventory",
+    "makebox"
+  ]
+}

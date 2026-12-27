@@ -1,0 +1,552 @@
+<!doctype html> <meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Variation grid</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #be185d;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#be185d, #ff8fbd);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  select,
+  .i {
+    height: 44px;
+    max-width: 100%;
+    padding: 0 10px;
+    font: 15px system-ui;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .fill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: end;
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 14px;
+  }
+  .fill label {
+    font-size: 13px;
+    color: var(--mute);
+  }
+  .fill .i,
+  .fill select {
+    display: block;
+    margin-top: 4px;
+  }
+  .fill .i {
+    width: 96px;
+  }
+  .w {
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+  }
+  th,
+  td {
+    border-top: 1px solid var(--line);
+    padding: 8px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    border: 0;
+    font-size: 14px;
+  }
+  tbody th {
+    font-weight: 600;
+    min-width: 84px;
+    max-width: 150px;
+    overflow-wrap: anywhere;
+  }
+  td {
+    min-width: 124px;
+  }
+  td .i {
+    width: 100%;
+    height: 40px;
+    font-variant-numeric: tabular-nums;
+  }
+  td label {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--mute);
+    margin-bottom: 4px;
+  }
+  td .o {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+    width: 100%;
+  }
+  .off label {
+    opacity: 0.45;
+  }
+  .ch .i {
+    border-color: var(--d);
+  }
+  .bad {
+    color: light-dark(#b42318, #ff9d92);
+  }
+  @media (max-width: 520px) {
+    tbody th {
+      min-width: 52px;
+    }
+    td {
+      min-width: 92px;
+    }
+    td label {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    th,
+    td {
+      padding: 8px 4px;
+    }
+    .fill .i {
+      width: 78px;
+    }
+  }
+</style>
+<main>
+  <h1 id="h"></h1>
+  <p class="m" id="li"></p>
+  <p id="s" aria-live="polite"></p>
+  <div class="r" id="tb"></div>
+  <div class="fill" id="fl"></div>
+  <div class="w"><table id="t"></table></div>
+  <div class="r" id="act"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "listing": {
+        "id": 1722334455,
+        "title": "Speckled Mug"
+      },
+      "currency": "USD",
+      "axes": [
+        {
+          "name": "Size",
+          "options": ["8 oz", "12 oz", "16 oz"]
+        },
+        {
+          "name": "Colour",
+          "options": ["White", "Black"]
+        }
+      ],
+      "cells": [
+        {
+          "o": ["8 oz", "White"],
+          "price": 28,
+          "qty": 6,
+          "on": true
+        },
+        {
+          "o": ["8 oz", "Black"],
+          "price": 28,
+          "qty": 4,
+          "on": true
+        },
+        {
+          "o": ["12 oz", "White"],
+          "price": 32,
+          "qty": 5,
+          "on": true
+        },
+        {
+          "o": ["12 oz", "Black"],
+          "price": 32,
+          "qty": 0,
+          "on": true
+        },
+        {
+          "o": ["16 oz", "White"],
+          "price": 38,
+          "qty": 3,
+          "on": true
+        },
+        {
+          "o": ["16 oz", "Black"],
+          "price": 38,
+          "qty": 2,
+          "on": false
+        }
+      ],
+      "labels": {
+        "note": "Nothing in your shop changes until you confirm in the chat.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "heading": "Options, prices and stock",
+        "comb": "combinations",
+        "limit": "up to",
+        "none": "No options to show yet.",
+        "range": "Prices",
+        "stock": "in stock",
+        "price": "Price",
+        "qty": "Stock",
+        "on": "On",
+        "off": "Off",
+        "all": "All combinations",
+        "where": "Change",
+        "apply": "Fill in",
+        "over":
+          "Too many for one listing. Turn every combination on and let one choice alone set the price and the stock, or split the listing.",
+        "badPrice": "Every combination that is on needs a price and a whole stock number.",
+        "empty": "Enter a price or a stock number.",
+        "allOff": "At least one combination must be on and in stock.",
+        "use": "Use this grid in the chat",
+        "same": "No changes. Use the grid as it is.",
+        "changed": "changed",
+        "rest": "All other combinations stay the same."
+      }
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("textarea");
+        if (!a) {
+          a = el("textarea");
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels,
+      A = D.axes,
+      num = (s) => {
+        const x = String(s).trim().replace(",", ".");
+        return x === "" ? null : Number(x);
+      },
+      C = D.cells.map((c) => ({
+        ...c,
+        price: c.price == null ? "" : String(c.price),
+        qty: c.qty == null ? "" : String(c.qty)
+      })),
+      key = (c) => [num(c.price), num(c.qty), c.on].join("|");
+    C.forEach((c) => (c.k = key(c)));
+    let z = 0;
+    $("#h").textContent = L.heading;
+    $("#li").textContent = D.listing.title + (D.listing.id ? " · #" + D.listing.id : "");
+    if (!A.length || !C.length) {
+      $("#s").textContent = L.none;
+      $("#fl").remove();
+    } else {
+      const total = A.reduce((a, x) => a * x.options.length, 1),
+        m = (x) =>
+          new Intl.NumberFormat(navigator.language, { style: "currency", currency: D.currency }).format(x),
+        okP = (c) => num(c.price) > 0,
+        okQ = (c) => {
+          const q = num(c.qty);
+          return q != null && Number.isInteger(q) && q >= 0;
+        };
+      // Etsy: 400 when price or stock needs more than one kind of option, or a combination is off; 2500 with three kinds.
+      const many = (f) =>
+          !A.some((a, i) => {
+            const M = new Map();
+            return C.every((c) => (M.has(c.o[i]) ? M.get(c.o[i]) === f(c) : !!M.set(c.o[i], f(c))));
+          }),
+        cap = () =>
+          A.length > 1 && (C.some((c) => !c.on) || many((c) => num(c.price)) || many((c) => num(c.qty)))
+            ? 400
+            : A.length > 2
+              ? 2500
+              : Infinity;
+      function sum() {
+        const on = C.filter((c) => c.on),
+          p = on.filter(okP).map((c) => num(c.price)),
+          ch = C.filter((c) => key(c) !== c.k).length,
+          s = $("#s"),
+          n = cap();
+        s.className = total > n ? "bad" : "";
+        s.textContent =
+          total > n
+            ? total + " " + L.comb + " (" + L.limit + " " + n + "). " + L.over
+            : [
+                total + " " + L.comb + (n < Infinity ? " (" + L.limit + " " + n + ")" : ""),
+                p.length
+                  ? L.range +
+                    " " +
+                    m(Math.min(...p)) +
+                    (Math.min(...p) < Math.max(...p) ? " – " + m(Math.max(...p)) : "")
+                  : "",
+                on.filter(okQ).reduce((a, c) => a + num(c.qty), 0) + " " + L.stock,
+                ch ? ch + " " + L.changed : ""
+              ]
+                .filter(Boolean)
+                .join(" · ");
+      }
+      function cell(c) {
+        const d = el("td");
+        if (!c) return d;
+        d.className = (c.on ? "" : "off") + (key(c) !== c.k ? " ch" : "");
+        [
+          ["price", L.price, "decimal"],
+          ["qty", L.qty, "numeric"]
+        ].forEach(([k, t, md]) => {
+          const l = el("label", "", t),
+            i = el("input", "i");
+          i.type = "text";
+          i.inputMode = md;
+          i.value = c[k];
+          i.setAttribute("aria-label", c.o.join(" / ") + ", " + t);
+          i.oninput = () => {
+            c[k] = i.value;
+            d.classList.toggle("ch", key(c) !== c.k);
+            sum();
+          };
+          l.append(i);
+          d.append(l);
+        });
+        const b = btn(c.on ? L.on : L.off, () => {
+          c.on = !c.on;
+          draw();
+        });
+        b.className = "o";
+        b.setAttribute("aria-pressed", c.on);
+        b.setAttribute("aria-label", c.o.join(" / ") + ": " + (c.on ? L.on : L.off));
+        d.append(b);
+        return d;
+      }
+      function draw() {
+        if (A[2])
+          $("#tb").replaceChildren(
+            ...A[2].options.map((x, i) => {
+              const b = btn(x, () => {
+                z = i;
+                draw();
+              });
+              b.setAttribute("aria-pressed", i === z);
+              return b;
+            })
+          );
+        const h = el("thead"),
+          r = el("tr"),
+          b = el("tbody"),
+          cols = A[1] ? A[1].options : [null];
+        r.append(el("th", "", A[0].name), ...cols.map((x) => el("th", "", x ?? "")));
+        h.append(r);
+        A[0].options.forEach((a) => {
+          const t = el("tr");
+          t.append(
+            el("th", "", a),
+            ...cols.map((x) =>
+              cell(
+                C.find(
+                  (c) => c.o[0] === a && (x === null || c.o[1] === x) && (!A[2] || c.o[2] === A[2].options[z])
+                )
+              )
+            )
+          );
+          b.append(t);
+        });
+        $("#t").replaceChildren(h, b);
+        sum();
+      }
+      draw();
+      const lab = (t, e) => {
+          const l = el("label", "", t);
+          l.append(e);
+          return l;
+        },
+        sl = el("select"),
+        fp = el("input", "i"),
+        fq = el("input", "i");
+      fp.inputMode = "decimal";
+      fq.inputMode = "numeric";
+      sl.append(
+        new Option(L.all, ""),
+        ...A.flatMap((a, i) => a.options.map((o, j) => new Option(a.name + ": " + o, i + "," + j)))
+      );
+      $("#fl").append(
+        lab(L.where, sl),
+        lab(L.price, fp),
+        lab(L.qty, fq),
+        btn(L.apply, () => {
+          const p = fp.value.trim(),
+            q = fq.value.trim();
+          if (!p && !q) return ($("#say").textContent = L.empty);
+          const s = sl.value ? sl.value.split(",").map(Number) : null;
+          C.forEach((c) => {
+            if (!s || c.o[s[0]] === A[s[0]].options[s[1]]) {
+              if (p) c.price = p;
+              if (q) c.qty = q;
+            }
+          });
+          fp.value = fq.value = "";
+          $("#say").textContent = L.note;
+          draw();
+        })
+      );
+      $("#act").append(
+        btn(
+          L.use,
+          () => {
+            const y = $("#say");
+            if (total > cap()) return (y.textContent = L.over);
+            if (C.some((c) => c.on && !(okP(c) && okQ(c)))) return (y.textContent = L.badPrice);
+            if (!C.some((c) => c.on && num(c.qty) > 0)) return (y.textContent = L.allOff);
+            const x = C.filter((c) => key(c) !== c.k),
+              w = D.listing.title + (D.listing.id ? " (#" + D.listing.id + ")" : "");
+            send(
+              x.length
+                ? L.use +
+                    ", " +
+                    w +
+                    ":\n" +
+                    x
+                      .map(
+                        (c) =>
+                          c.o.join(" / ") +
+                          ": " +
+                          (c.on ? m(num(c.price)) + ", " + L.qty + " " + num(c.qty) : L.off)
+                      )
+                      .join("\n") +
+                    (x.length < C.length ? "\n" + L.rest : "")
+                : w + ": " + L.same
+            );
+          },
+          1
+        )
+      );
+    }
+    $("#say").textContent = D.labels.note;
+  }
+</script>
